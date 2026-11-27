@@ -280,6 +280,11 @@ footer.site :focus-visible{outline-color:#fff}
 .foot nav a{color:#fff;text-decoration:none;font-size:.95rem;opacity:.92}
 .foot nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .foot-bottom{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#fff;font-size:.85rem;border-top:1px solid rgba(0,0,0,.25);padding-top:20px}
+.footfall{display:inline-flex;align-items:center;gap:10px;letter-spacing:.08em;text-transform:uppercase}
+.footfall b{font-weight:600;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.28);padding:3px 9px;border-radius:3px;letter-spacing:.06em}
+.ff-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ffpulse 2s infinite}
+@keyframes ffpulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.ff-dot{animation:none}}
 .big-word{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3rem,13.5vw,12rem);line-height:.8;letter-spacing:.01em;color:#0A0A0A;margin-top:40px;user-select:none;white-space:nowrap;overflow:hidden}
 
 /* lightbox */
@@ -678,6 +683,7 @@ footer.site :focus-visible{outline-color:#fff}
     <div class="foot-bottom">
       <span>© 2026 Black Frame Creatives · Mangalore. Marketing &amp; photography.</span>
       <span class="mono">Every frame planned · Shot in RAW · Graded by hand</span>
+      <span class="footfall mono" id="footfall" hidden><span class="ff-dot" aria-hidden="true"></span>Footfall <b id="ff-n">0</b> visits</span>
     </div>
   </div>
 </footer>
@@ -790,5 +796,20 @@ form.addEventListener('submit',e=>{e.preventDefault();
     .finally(()=>{btn.disabled=false;btn.firstChild.textContent='Send project details '})});
 ['name','email','msg'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{const f=document.getElementById(id).closest('.field');if(f.hasAttribute('data-invalid'))setErr(f.id,'')}));
 document.getElementById('sent-again').onclick=()=>{form.reset();sent.hidden=true;form.hidden=false;document.getElementById('name').focus()};
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('footfall'); if(!el||!window.fetch) return;
+  var key='bfc-footfall', counted=false;
+  try{counted=sessionStorage.getItem(key)==='1'}catch(e){}
+  fetch('/api/visits'+(counted?'':'?hit=1'),{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():Promise.reject()})
+    .then(function(d){
+      if(typeof d.visits!=='number'||d.visits<1) return;
+      try{sessionStorage.setItem(key,'1')}catch(e){}
+      document.getElementById('ff-n').textContent=d.visits.toLocaleString('en-IN');
+      el.hidden=false;
+    }).catch(function(){});
 })();
 </script>
