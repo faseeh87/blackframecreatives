@@ -329,6 +329,7 @@ footer.site :focus-visible{outline-color:#fff}
 /* team */
 .member-card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:980px}
 @media (max-width:700px){.member-card{grid-template-columns:1fr}}
+.members{display:grid;gap:clamp(48px,7vw,88px)}
 .monogram{position:relative;aspect-ratio:1/1;max-width:100%;background:radial-gradient(90% 90% at 30% 20%,#1d1d1d,var(--surface));border:1px solid var(--line);border-radius:var(--radius);display:grid;place-items:center}
 .monogram span{font-family:var(--display);font-size:clamp(4.5rem,9vw,7rem);color:var(--text);letter-spacing:.02em}
 .monogram::before,.monogram::after{content:"";position:absolute;width:34px;height:34px}
@@ -568,6 +569,15 @@ footer.site :focus-visible{outline-color:#fff}
       </div>
       <p class="lede">We're a Mangalore-based creative crew, which means you work directly with the people behind the camera and the campaign. No account managers, no agency mark-up, and no losing the idea between the shoot and the post.</p>
     </div>
+    <div class="members">
+    <article class="member-card">
+      <div class="monogram" aria-hidden="true"><span>MZ</span></div>
+      <div class="member-text">
+        <span class="role">Founder</span>
+        <h3>Mohammed Zia Ekbal</h3>
+        <p>Mohammed started Black Frame Creatives to put the camera and the campaign under one roof. Every project begins with a conversation with Mohammed, who shapes the brief and makes sure what we shoot and what we publish pull toward the same goal.</p>
+      </div>
+    </article>
     <article class="member-card">
       <div class="monogram" aria-hidden="true"><span>MP</span></div>
       <div class="member-text">
@@ -576,6 +586,7 @@ footer.site :focus-visible{outline-color:#fff}
         <p>Marlon turns every shoot into a plan: who it's for, where it goes, and what it needs to do once it's live. From content calendars to ad campaigns, he makes sure the work gets seen by the people who matter.</p>
       </div>
     </article>
+    </div>
   </div>
 </section>
 
