@@ -6,7 +6,7 @@ FORM='https://formsubmit.co/ajax/mohammed.zia@bfcreatives.com'
 s=open(D+'src.html').read().replace('{{LOGO_LIGHT}}','assets/logo-light.png').replace('{{LOGO_RED}}','assets/logo-red.png')
 open(D+'blackfilms-site.html','w').write(s.replace('{{FORM_ENDPOINT}}',''))
 web=s.replace('{{FORM_ENDPOINT}}',FORM)
-web=web.replace('<title>Black Frame Creatives</title>','<title>Black Frame Creatives | Marketing &amp; Videography in Mangalore</title>')
+web=web.replace('<title>Black Frame Creatives</title>','<title>Black Frame Creatives | Marketing, Photography &amp; Videography in Mangalore</title>')
 head,rest=web.split('</style>',1)
 meta=f'''<!doctype html>
 <html lang="en">
@@ -19,8 +19,8 @@ meta=f'''<!doctype html>
 <link rel="canonical" href="{SITE}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Black Frame Creatives">
-<meta property="og:title" content="Black Frame Creatives | Marketing &amp; Videography, Mangalore">
-<meta property="og:description" content="A Mangalore marketing and videography crew. We plan the campaign, shoot it, and get it in front of the people who buy.">
+<meta property="og:title" content="Black Frame Creatives | Marketing, Photography &amp; Videography, Mangalore">
+<meta property="og:description" content="A Mangalore marketing, photography and videography crew. We plan the campaign, shoot it, and get it in front of the people who buy.">
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta property="og:url" content="{SITE}/">
 <meta name="twitter:card" content="summary_large_image">
